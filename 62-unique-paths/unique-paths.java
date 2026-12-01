@@ -9,8 +9,8 @@ class Solution {
         if(dp[i][j]!=-1){
             return dp[i][j];
         }
-        int left=getuniquePaths(i-1,j,dp);
-        int up=getuniquePaths(i,j-1,dp);
+        int left=getuniquePaths(i,j-1,dp);
+        int up=getuniquePaths(i-1,j,dp);
         return dp[i][j]= left+up;
     }
     public int uniquePaths(int m, int n) {
