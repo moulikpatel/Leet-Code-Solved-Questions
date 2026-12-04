@@ -1,20 +1,20 @@
 class Solution {
-    static int climb(int n, int dp[],int i){
-        if(i==n){
+    static int climb(int n, int dp[]){
+        if(n==1){
             return 1;
         }
-        if(i>n){
-            return 0;
+        if(n==2){
+            return 2;
         }
-        if(dp[i]!=-1){
-            return dp[i];
+        if(dp[n]!=-1){
+            return dp[n];
         }
-        return dp[i]=climb(n,dp,i+1)+climb(n,dp,i+2);
+        return dp[n]=climb(n-1,dp)+climb(n-2,dp);
     }
     public int climbStairs(int n) {
         int dp[]=new int[n+1];
         Arrays.fill(dp,-1);
-     int result=   climb(n,dp,0);
+     int result=   climb(n,dp);
      return result;
     }
 }
